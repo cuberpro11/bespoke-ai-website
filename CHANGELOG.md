@@ -1,5 +1,116 @@
 # Changelog
 
+## Batch 8 (November 2026)
+
+**In short:**
+- **New York City localization:** every service page's subheader now mentions New York City, and so does one line in its closing section. The wording always makes clear that we work with clients beyond NYC. No H1s changed.
+- **About:** the Meet the team lede now ends with "Based out of Manhattan in New York City, serving the world."
+- **Home:** a new "Rooted in New York City" section with a map of the five boroughs sits under How We Deliver.
+- **Structured data:** the Organization schema on every page now lists New York, NY as the location and New York City plus Worldwide as the areas served.
+
+### Service pages (28)
+Each page has exactly two "New York City" mentions: one in the hero subheader and one in the closing "Ready to… / Interested in…" paragraph. The Supplier Risk page has no closing paragraph, so its vendor form gets a "Based in: New York City · serving clients worldwide" row instead. The Compliance subheader is the client's wording, word for word.
+
+- **Custom financial software. Reduce risk, amplify returns.** (`/custom-financial-software/`)
+  - Subheader: Custom financial software built for the rigor of market makers who want to move faster, dig deeper, and invest with greater conviction. Bespoke AI engineers private, enterprise-grade systems for banks, hedge funds, RIAs, family offices, and CPA firms, from New York City to markets worldwide, with no per-seat or subscription-based licensing.
+  - Closing: Show us the documentation that slows your desk, whether you trade from New York City or anywhere else. We'll show you the same flow with an agent inside it.
+- **Automated Workpaper Software Solutions** (`/custom-financial-software/accounting`)
+  - Subheader: Bespoke AI's custom auditing solutions empower audit teams, accelerate engagement reviews, and eliminate manual spreadsheet testing with secure, enterprise-grade AI software engineered for CPA firms, internal audit departments, and accounting teams in New York City and beyond, with zero per-auditor or per-seat subscription fees.
+  - Closing: Partner with New York City software engineers with financial backgrounds who design private, secure accounting systems tailored to your firm's proprietary methodologies, wherever your firm is based.
+- **Custom Compliance Software Solutions** (`/custom-financial-software/compliance`)
+  - Subheader: Empower compliance officers, automate regulatory monitoring, and eliminate audit friction with secure, enterprise-grade AI software. Serving financial institutions, law firms, and corporate governance teams, with zero recurring per-user subscription fees in New York City and beyond.
+  - Closing: Partner with specialized software engineers with deep industry experience, based in New York City and working with firms worldwide, to design private, secure compliance systems tailored to your firm's proprietary regulatory requirements.
+- **AI Risk Management Software** (`/custom-financial-software/risk-management`)
+  - Subheader: Stress-test portfolios with private, enterprise-grade AI risk management software engineered for financial institutions, hedge funds, digital asset desks, and corporate risk officers in New York City and around the world, with no per-desk or per-seat subscription fees.
+  - Closing: Partner with specialized software engineers with finance backgrounds in New York City to design private, secure AI for risk and compliance, tailored to your firm's proprietary risk models and regulatory workflows wherever you operate.
+- **Custom Trading Software Development** (`/custom-financial-software/trading`)
+  - Subheader: Execute proprietary strategies with zero latency compromise. We engineer high-frequency execution engines, custom algorithmic dashboards, and broker-neutral trading infrastructure built for hedge funds, prop desks, and asset managers, from New York City to every major market, with zero recurring per-seat terminal or subscription fees.
+  - Closing: Partner with specialized software engineers with quantitative finance backgrounds, based in New York City, to design private, high-performance trading infrastructure tailored to your firm's execution edge in any market.
+- **Wealth Management AI Solutions** (`/custom-financial-software/wealth-management`)
+  - Subheader: Bespoke AI is a premier custom wealth management software vendor working at the intersection of AI and wealth management. We empower advisors, streamline portfolio operations, and scale high-touch client relationships with private, enterprise-grade AI pipelines built for RIAs, private banks, and family offices in New York City and beyond, with no per-advisor or per-seat subscription fees.
+  - Closing: Partner with a New York City wealth management software vendor whose engineers have finance backgrounds and who work with firms nationwide. Unlike a typical wealth management platform vendor, the AI is designed around your firm’s own service model.
+- **Custom legal software, built around your practice.** (`/custom-legal-software/`)
+  - Subheader: Legal teams face increasing documentation demands as regulatory complexity and growing transaction volumes stretch resources and elevate risk. Bespoke AI is a New York City legal tech company that engineers custom legal software around your matters, wherever you practice, combining custom-trained AI, legal expertise, and intelligent workflow design to transform every stage of legal operations, from drafting and document review to due diligence, knowledge management, and post-execution analysis, with no per-attorney seat licenses or recurring subscription fees.
+  - Closing: Bring us one documentation workflow that hurts, whether your firm is in New York City or across the country. We'll bring back a working pilot of custom legal software grounded in your own precedents.
+- **Bespoke CRM Solutions** (`/custom-legal-software/client-relations-management`)
+  - Subheader: Win more clients, streamline consultation follow-ups, and keep case communication clear with custom relationship management tools engineered specifically for legal practices in New York City and across the country, with no per-attorney or per-seat subscription fees.
+  - Closing: Partner with specialized software engineers and SMEs with legal backgrounds in New York City to design private, SOC 2 compliant solutions tailored to your firm's unique needs, wherever you practice.
+- **Legal Contract Automation Solutions** (`/custom-legal-software/documentation-automation`)
+  - Subheader: Streamline agreement generation, eliminate manual drafting errors, and accelerate deal cycles with secure, enterprise-grade AI software built for law firms, legal departments, and solo practitioners, with zero per-attorney or per-seat subscription fees. Bespoke AI caters to corporate legal offices and family-sized law firms alike, in New York City and beyond.
+  - Closing: Partner with New York City software engineers and SMEs with legal backgrounds to design private, SOC 2 compliant solutions tailored to your firm's unique needs, in any jurisdiction.
+- **Legal Tech Workflow Solutions** (`/custom-legal-software/workflow-automation`)
+  - Subheader: Automate repetitive administrative tasks, speed up matter intake, and keep your firm's cases moving forward with custom, secure AI software and zero recurring per-seat subscription fees. Bespoke AI services small family-sized law firms and enterprise-grade legal departments alike, in New York City and beyond.
+  - Closing: Partner with specialized software engineers and SMEs with legal backgrounds, based in New York City and serving firms nationwide, to design private, SOC 2 compliant solutions tailored to your firm's unique needs.
+- **A custom EdTech software company engineering modern learning systems** (`/custom-edtech-software/`)
+  - Subheader: Build tailored learning management systems, student information and enrollment systems, a higher education information management system that unifies your campus, automated grading portals, and private AI tools designed to streamline institutional workflows and elevate the experiences of students, educators, and administrators, all with zero recurring per-seat or per-student subscription fees. Built in New York City for schools and universities everywhere.
+  - Closing: Work directly with specialized software engineers in New York City to design scalable, secure educational software tailored to your institution's exact requirements, wherever your campus is.
+- **Custom Enrollment Information System Software** (`/custom-edtech-software/enrollment-information-systems`)
+  - Subheader: The admissions funnel is the single most critical revenue driver for educational institutions, yet most schools rely on fragmented, off-the-shelf tools that create friction for applicants and overwhelm admissions teams during peak review cycles. Bespoke AI replaces them with an enrollment platform your institution owns outright, with no per-applicant or per-seat subscription fees, for schools in New York City and across the country.
+  - Closing: Modernize your enrollment pipeline, eliminate recurring SaaS fees, and build an admissions portal tailored to your university’s exact goals with our New York City team, wherever your campus is.
+- **Bespoke Learning Management System Engineering** (`/custom-edtech-software/learning-management-systems`)
+  - Subheader: Bespoke AI engineers custom LMS software tailored around each institution's unique pedagogical workflows, grading structures, and student engagement models, with no per-learner or per-seat subscription fees. Serving schools in New York City and beyond.
+  - Closing: Partner with specialized software engineers with edtech backgrounds, based in New York City and working with institutions everywhere, to design private, secure learning platforms and course registration management systems tailored to your institution's exact educational vision.
+- **Custom Student Information System Software** (`/custom-edtech-software/student-information-systems`)
+  - Subheader: Academic institutions, universities, colleges, and private schools are constrained by decades-old legacy platforms that slow administrative workflows, frustrate faculty, and lock valuable institutional data behind rigid, proprietary walls. Bespoke AI builds student information systems you own outright for institutions in New York City and nationwide, with no per-student licensing or recurring seat-based subscriptions.
+  - Closing: Eliminate expensive subscription fees and replace rigid software with a custom platform designed around your university’s exact workflows, built by our New York City team for campuses near and far.
+- **Four real estate verticals where custom software pays for itself.** (`/custom-real-estate-software/`)
+  - Subheader: Off-the-shelf real estate platforms force your operations, property teams, and fund managers to work the way the vendor imagined it. We build custom real estate software around your own deal structures, asset workflows, and reporting obligations, so the system fits your firm rather than the other way around, whether your portfolio is in New York City or anywhere else. All built with zero recurring per-seat, per-unit, or AUM-based subscription fees.
+  - Closing: Stop paying escalating SaaS license fees for rigid tools. Partner with Bespoke AI in New York City to design and engineer institutional-grade software tailored specifically to your properties, funds, and workflows, in any market.
+- **Custom Commercial Property & Asset Management Software** (`/custom-real-estate-software/commercial-property-management-software`)
+  - Subheader: Streamline commercial lease tracking, portfolio analytics, and automated document workflows across office parks, industrial complexes, retail centers, and residential communities, from New York City to portfolios nationwide. All built without recurring annual subscriptions or per-seat fees.
+  - Closing: Partner with Bespoke AI’s New York City team to engineer asset management, lease tracking, and tenant portals around your portfolio, wherever it sits, deployed on infrastructure you control.
+- **Custom Property CRM Systems & Investor Portals** (`/custom-real-estate-software/property-crm-investor-relations`)
+  - Subheader: Streamline agent contact pipelines, property marketing, syndication reporting, and investor relations with custom cloud software for firms in New York City and beyond. All built without recurring annual subscriptions or per-seat fees.
+  - Closing: Partner with Bespoke AI’s New York City team to engineer agent pipelines, investor portals, and capital call workflows around your fund structure and your brand, wherever your investors are.
+- **Custom Property Feasibility Software & Real Estate Development ERP** (`/custom-real-estate-software/property-feasibility-development-erp`)
+  - Subheader: Accelerate site acquisitions, financial modeling, valuation accuracy, and project execution with bespoke cloud platforms designed for developers, land acquirers, and commercial appraisers in New York City and nationwide. All built without recurring annual subscriptions or per-seat fees.
+  - Closing: Partner with Bespoke AI in New York City to engineer pro-forma models, draw tracking, and appraisal workflows around your underwriting criteria and capital stack, for projects in any market.
+- **Custom Real Estate CRMs & Mobile Texting Platforms** (`/custom-real-estate-software/residential-real-estate`)
+  - Subheader: Empower agents, brokerages, and transaction coordinators in New York City and beyond with bespoke software designed for high-speed lead response, mobile communication, and automated closing workflows with zero recurring annual subscriptions or per-seat fees.
+  - Closing: Partner with Bespoke AI in New York City to design CRMs, texting platforms, and closing portals tailored to your brokerage, your agents, and your clients, in whatever market you serve.
+- **Custom Supply Chain & Logistics Software Systems** (`/custom-supply-chain-logistics-software/`)
+  - Subheader: Unify warehousing, freight forwarding, multi-tier vendor risk, and enterprise ERP networks with high-performance custom platforms, engineered in New York City for supply chains worldwide. All built without recurring annual subscriptions or per-seat fees.
+  - Closing: Partner with Bespoke AI in New York City to engineer warehouse, freight, supplier, and ERP platforms around your carrier networks, routing logic, and procurement SLAs, across every region you ship to.
+- **Custom 3PL, Freight & Warehouse Management Systems** (`/custom-supply-chain-logistics-software/3pl-freight-warehouse-management-software`)
+  - Subheader: Streamline multi-tenant warehouse operations, global freight forwarding, carrier dispatching, and reverse logistics workflows with bespoke cloud software for operators in New York City and worldwide. All built without recurring annual subscriptions or per-seat fees.
+  - Closing: Partner with Bespoke AI’s New York City engineers to build warehouse management, freight forwarding, and reverse logistics platforms around your client SLAs and billing rules, wherever your freight moves.
+- **Custom Supplier Management & SCRM Software** (`/custom-supply-chain-logistics-software/supplier-risk-management-software`)
+  - Subheader: Centralize vendor onboarding, automate compliance tracking, map multi-tier supplier networks, and mitigate global supply disruption with bespoke enterprise software for teams in New York City and around the world. All built without recurring annual subscriptions or per-seat fees.
+  - Closing: New York City · serving clients worldwide
+- **Custom Supply Chain ERP Software & Retail Optimization** (`/custom-supply-chain-logistics-software/supply-chain-erp-retail-software`)
+  - Subheader: Unify multi-echelon inventory planning, retail distribution, network simulation, and real-time event monitoring with bespoke enterprise SCM ERP software for retailers in New York City and beyond, engineered with zero recurring per-seat licensing fees.
+  - Closing: Partner with Bespoke AI in New York City to engineer inventory planning, retail distribution, and network simulation around your stores, your DCs, and your peak seasons, wherever you operate.
+- **Custom automation software. Win clients, keep clients.** (`/custom-general-service-software/`)
+  - Subheader: Custom automation software for firms that need to respond faster, onboard seamlessly, and become the trusted partner clients rely on. Bespoke AI builds the document, API, knowledge, and inbox systems that carry the work no one should still be doing by hand. Every system is yours outright, with zero recurring per-seat subscription fees, whether your firm is in New York City or anywhere else.
+  - Closing: Tell us where response times cost you work. From New York City or anywhere else, we'll show you the same flow at Bespoke AI speed.
+- **Custom API Integration Services** (`/custom-general-service-software/api-integrations`)
+  - Subheader: Eliminate data silos, automate cross-platform workflows, and connect legacy software to modern databases and leading AI models like Claude, Gemini, ChatGPT, and Grok with secure, enterprise-grade API architectures engineered for high-volume operations, with no per-connector, per-task, or per-seat subscription fees. Built in New York City for teams everywhere.
+  - Closing: Partner with specialized software engineers in New York City to design private, secure API architectures that unify your tech stack and eliminate operational bottlenecks, wherever your team works.
+- **Custom Automated Email Response Software Solutions** (`/custom-general-service-software/automated-email-response`)
+  - Subheader: Transform high-volume inbox chaos into structured revenue opportunities with private, AI-driven email engines built for legal practices, financial firms, and enterprise service teams in New York City and beyond, with zero per-mailbox or per-seat subscription fees.
+  - Closing: Partner with specialized software engineers in New York City to design private, secure inbox automation engines tailored to your firm's unique intake and communication logic, wherever you're based.
+- **Document Drafting Automation Solutions** (`/custom-general-service-software/document-automation`)
+  - Subheader: Eliminate repetitive document assembly, reduce operational errors, and accelerate contract turnaround times with private, enterprise-grade AI software built for high-volume legal, financial, and corporate workflows, with no per-document or per-seat subscription fees. Serving firms in New York City and beyond.
+  - Closing: Partner with our New York City software engineers to design private, secure document assembly engines tailored to your firm's unique operational workflows, in any state or country.
+- **Custom Knowledge Base Software Solutions** (`/custom-general-service-software/knowledge-base-software`)
+  - Subheader: Transform scattered internal documents, wikis, and operational manuals into a secure, searchable knowledge vault powered by private AI and built for enterprise security standards, with no per-user or per-seat subscription fees. Serving organizations in New York City and beyond.
+  - Closing: Partner with specialized software engineers in New York City to design a private, intelligent knowledge system tailored to your organization's internal workflows, whether you're down the street or across the world.
+
+### About
+- "The custom software development team you actually work with: an elite bench delivering enterprise-grade software with the precision, security, and execution demanded by legal and finance. Based out of Manhattan in New York City, serving the world."
+
+### Home: Rooted in New York City
+- **Where:** a new section between How We Deliver and the "Interested in learning more?" band.
+- **Left column:** the "Where we work" kicker, the heading "Rooted in New York City.", a paragraph about being based out of Manhattan (naming the Financial District, Midtown and Hudson Yards as homes of the industries we build for), and a "Not in New York? No problem." note about working with firms everywhere over video.
+- **Right column:** a map card in the site's cobalt style.
+  - Manhattan is highlighted, with a pulsing "Manhattan · Home base" pin. The pin is placed in the middle of the island and doesn't claim a neighborhood.
+  - The map marks Hudson Yards, Midtown, Flatiron, the Financial District, Long Island City, Downtown Brooklyn and Jersey City, plus the boroughs and waterways.
+  - Caption: "We serve all five boroughs and the wider tri-state area, and clients far beyond it."
+- **On phones**, the map drops the minor labels so nothing overlaps. Checked at 320, 375, 768, 1024 and 1440px.
+
+### Structured data
+- The Organization node has `address` (New York, NY, US) and `areaServed` (New York City, Worldwide) on every page that declares it. For the Insights pages this is set through `tools/build-insights.py`.
+
 ## Batch 7 (October 2026)
 
 **In short:**

@@ -138,6 +138,16 @@ def org_node():
         "url": BASE + "/",
         "email": "contact@getbespoke.ai",
         "logo": BASE + "/assets/img/bespoke-ai-logo.png",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "New York",
+            "addressRegion": "NY",
+            "addressCountry": "US",
+        },
+        "areaServed": [
+            {"@type": "City", "name": "New York City"},
+            {"@type": "Place", "name": "Worldwide"},
+        ],
     }
 
 

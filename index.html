@@ -27,7 +27,17 @@
       "name": "Bespoke AI",
       "url": "https://getbespoke.ai/",
       "email": "contact@getbespoke.ai",
-      "logo": "https://getbespoke.ai/assets/img/bespoke-ai-logo.png"
+      "logo": "https://getbespoke.ai/assets/img/bespoke-ai-logo.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "New York City" },
+        { "@type": "Place", "name": "Worldwide" }
+      ]
     },
     {
       "@type": "WebSite",
@@ -45,7 +55,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css?v=c61abaf4">
+<link rel="stylesheet" href="/assets/css/styles.css?v=ff4a60d4">
 <script>document.documentElement.classList.add("js","animate-headlines");</script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -672,9 +682,70 @@
   </div>
 </section>
 
-
-
-
+<!-- ======================================================== WHERE WE WORK -->
+<section class="section nyc section--white on-light" aria-label="Where we work">
+  <div class="container--wide container nyc__grid">
+    <div class="nyc__copy">
+      <p class="kicker" data-reveal="draw">Where we work</p>
+      <h2 class="h2" data-reveal>Rooted in <em>New York City.</em></h2>
+      <p class="lede" data-reveal>Bespoke AI is a custom software development team based out of Manhattan. New York City is home to the industries we build for, from Financial District trading desks and Midtown law firms to Hudson Yards real estate teams, and we&rsquo;re always happy to meet in person.</p>
+      <p class="nyc__aside" data-reveal>Not in New York? No problem. We work with firms across the country and around the world, and video calls work just as well.</p>
+    </div>
+    <figure class="nyc-card" data-reveal="scale">
+      <div class="nyc-card__bar" aria-hidden="true"><span>New York City</span><span>40.78&deg; N &middot; 73.97&deg; W</span></div>
+      <div class="nyc-map">
+        <svg class="nyc-map__svg" viewBox="0 0 500 560" role="img" aria-label="Map of New York City showing Bespoke AI's home base in Manhattan, with the Financial District, Flatiron, Midtown, Hudson Yards, Long Island City, Downtown Brooklyn and Jersey City marked nearby.">
+          <defs>
+            <pattern id="nyc-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9"/></pattern>
+            <radialGradient id="nyc-glow"><stop offset="0" stop-opacity="0.2"/><stop offset="1" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect class="nyc-map__water" width="500" height="560"/>
+          <g class="nyc-map__land">
+            <!-- New Jersey -->
+            <path d="M0 0H262L227 97L198 155L169 213L147 271L132 310L117 348L103 387L95 420L73 474L44 493H0Z"/>
+            <!-- Bronx -->
+            <path d="M301 0L290 43L315 50L296 87L284 126L283 170L292 195L323 186L352 178L381 192L410 184L440 180L470 176L500 160V0Z"/>
+            <!-- Queens + Brooklyn -->
+            <path d="M500 203L425 223L381 242L337 232L308 223L286 232L271 252L264 271L249 290L238 306L232 329L232 348L223 368L198 381L180 391L176 406L154 426L161 445L147 474L125 503L117 542L132 571L161 590L191 619L205 629L220 640H500Z"/>
+            <!-- Staten Island -->
+            <path d="M0 512L44 503L73 509L88 532L88 561L103 590L88 609L66 640H0Z"/>
+            <!-- Manhattan -->
+            <path class="nyc-map__mn" d="M151 385L148 374L157 349L160 320L163 287L179 252L192 223L211 184L235 145L254 97L271 68L290 43L307 53L286 87L274 126L273 174L279 194L263 223L252 258L238 273L224 292L219 304L216 320L216 333L217 352L191 372L179 376L173 378Z"/>
+            <!-- Governors Island -->
+            <ellipse cx="154" cy="409" rx="8" ry="6"/>
+          </g>
+          <!-- Jamaica Bay -->
+          <path class="nyc-map__bay" d="M372 520C398 500 450 498 482 512C500 520 500 560 486 578C460 600 404 604 380 588C360 574 356 534 372 520Z"/>
+          <rect class="nyc-map__grain" width="500" height="560" fill="url(#nyc-dots)"/>
+          <path class="nyc-map__line" d="M232 329L270 345L305 362L323 387L345 420L368 455L378 512"/>
+          <circle class="nyc-map__glow" cx="226" cy="228" r="120" fill="url(#nyc-glow)"/>
+          <g class="nyc-map__water-labels" aria-hidden="true">
+            <text transform="translate(193 202) rotate(-63)">Hudson River</text>
+            <text x="410" y="203" text-anchor="middle">East River</text>
+            <text x="128" y="450" text-anchor="middle">Upper Bay</text>
+            <text x="430" y="540" text-anchor="middle">Jamaica Bay</text>
+          </g>
+        </svg>
+        <div class="nyc-map__labels" aria-hidden="true">
+          <span class="nyc-boro" style="--x:80%; --y:16%">Bronx</span>
+          <span class="nyc-boro" style="--x:82%; --y:64%">Queens</span>
+          <span class="nyc-boro" style="--x:58%; --y:89%">Brooklyn</span>
+          <span class="nyc-boro" style="--x:16%; --y:41%">New Jersey</span>
+          <span class="nyc-boro nyc-boro--l" style="--x:2%; --y:95%">Staten Island</span>
+          <span class="nyc-dot nyc-dot--l" style="--x:34.6%; --y:50.5%"><i></i><b>Hudson Yards</b></span>
+          <span class="nyc-dot" style="--x:41.4%; --y:49.1%"><i></i><b>Midtown</b></span>
+          <span class="nyc-dot nyc-dot--l nyc-dot--minor" style="--x:38.2%; --y:55%"><i></i><b>Flatiron</b></span>
+          <span class="nyc-dot nyc-dot--l nyc-dot--flip-sm" style="--x:32.6%; --y:66.8%"><i></i><b>Financial District</b></span>
+          <span class="nyc-dot nyc-dot--minor" style="--x:51.4%; --y:53.6%"><i></i><b>Long Island City</b></span>
+          <span class="nyc-dot nyc-dot--minor" style="--x:38.2%; --y:71.4%"><i></i><b>Downtown Brooklyn</b></span>
+          <span class="nyc-dot nyc-dot--l nyc-dot--minor" style="--x:22%; --y:56.6%"><i></i><b>Jersey City</b></span>
+          <span class="nyc-pin" style="--x:45.2%; --y:40.7%"><i></i><b>Manhattan<small>Home base</small></b></span>
+        </div>
+      </div>
+      <figcaption class="nyc-card__cap">We serve all five boroughs and the wider tri-state area, and clients far beyond it.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <!-- ================================================================ CTA -->
 <section class="section cta-band dark" aria-label="Get started">

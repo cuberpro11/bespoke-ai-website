@@ -5502,3 +5502,57 @@ ol.hw-path { position: relative; isolation: isolate; list-style: none; margin: 0
   .hw-step h3, .hw-step p, .hw-step__tag { grid-column: 2; }
   .hw-step__tag { justify-self: start; }
 }
+
+/* ---- where we work: home base map (batch 8) ---- */
+.nyc__grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.nyc__copy .h2 em { color: var(--cobalt); }
+.nyc__copy .lede { margin-top: 1.4rem; max-width: 34rem; }
+.nyc__aside { margin-top: 1.4rem; max-width: 30rem; font-size: 0.97rem; line-height: 1.65; color: var(--ink-600); padding-left: 1rem; border-left: 2px solid color-mix(in srgb, var(--cobalt) 35%, transparent); }
+.nyc-card { margin: 0; justify-self: center; width: min(100%, 520px); padding: clamp(0.7rem, 1.4vw, 1rem); background: #fbfbfa; border: 1.5px solid var(--ink-900); border-radius: 6px; box-shadow: 9px 9px 0 var(--cobalt-deep); }
+.nyc-card__bar { display: flex; justify-content: space-between; gap: 1rem; padding: 0.15rem 0.2rem 0.65rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+.nyc-card__bar span:first-child { color: var(--cobalt); font-weight: 500; }
+.nyc-map { position: relative; border-radius: 3px; overflow: hidden; }
+.nyc-map__svg { display: block; width: 100%; height: auto; }
+.nyc-map__water { fill: color-mix(in srgb, var(--cobalt) 17%, #ffffff); }
+.nyc-map__bay { fill: color-mix(in srgb, var(--cobalt) 17%, #ffffff); stroke: color-mix(in srgb, var(--cobalt) 42%, transparent); stroke-width: 1.2; }
+.nyc-map__land path, .nyc-map__land ellipse { fill: #f4f4f2; stroke: color-mix(in srgb, var(--cobalt) 45%, transparent); stroke-width: 1.3; stroke-linejoin: round; }
+.nyc-map__land .nyc-map__mn { fill: #ffffff; stroke: var(--cobalt); stroke-width: 2; }
+.nyc-map__grain circle, #nyc-dots circle { fill: color-mix(in srgb, var(--ink-900) 10%, transparent); }
+.nyc-map__line { fill: none; stroke: color-mix(in srgb, var(--ink-900) 28%, transparent); stroke-width: 1; stroke-dasharray: 4 4; }
+.nyc-map__glow stop, #nyc-glow stop { stop-color: var(--cobalt); }
+.nyc-map__water-labels text { font-family: var(--serif); font-style: italic; font-size: 11px; fill: color-mix(in srgb, var(--cobalt) 70%, var(--ink-600)); letter-spacing: 0.02em; }
+.nyc-map__labels { position: absolute; inset: 0; pointer-events: none; }
+.nyc-map__labels > span { position: absolute; left: var(--x); top: var(--y); }
+.nyc-boro { transform: translate(-50%, -50%); font-family: var(--mono); font-size: 0.64rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-400); white-space: nowrap; }
+.nyc-boro--l { transform: translateY(-50%); }
+.nyc-dot { display: flex; align-items: center; gap: 0.35rem; transform: translate(-0.3rem, -50%); white-space: nowrap; }
+.nyc-dot i { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cobalt) 20%, transparent); }
+.nyc-dot b { font-family: var(--sans); font-size: 0.72rem; font-weight: 600; color: var(--ink-900); padding: 0.05rem 0.3rem; border-radius: 3px; background: color-mix(in srgb, #ffffff 82%, transparent); }
+.nyc-dot--l { flex-direction: row-reverse; transform: translate(calc(-100% + 0.3rem), -50%); }
+.nyc-pin { transform: translate(-0.75rem, -50%); display: flex; align-items: center; gap: 0.55rem; }
+.nyc-pin i { position: relative; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--ink-900); border: 5px solid color-mix(in srgb, var(--cobalt) 55%, #ffffff); box-shadow: 0 0 0 5px color-mix(in srgb, var(--cobalt) 18%, transparent); }
+.nyc-pin i::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--cobalt); opacity: 0; }
+.nyc-pin b { display: grid; font-family: var(--serif); font-size: 1.12rem; font-weight: 600; line-height: 1.05; color: var(--ink-900); padding: 0.2rem 0.4rem; border-radius: 4px; background: color-mix(in srgb, #ffffff 85%, transparent); }
+.nyc-pin small { font-style: italic; font-weight: 400; font-size: 0.78rem; color: var(--ink-600); }
+.nyc-card__cap { padding: 0.85rem 0.6rem 0.3rem; text-align: center; font-family: var(--serif); font-style: italic; font-size: 0.95rem; line-height: 1.5; color: var(--ink-600); }
+@media (prefers-reduced-motion: no-preference) {
+  .nyc-pin i::after { animation: nyc-pulse 2.6s var(--ease-out) infinite; }
+}
+@keyframes nyc-pulse {
+  0% { transform: scale(0.8); opacity: 0.85; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@media (max-width: 900px) {
+  .nyc__grid { grid-template-columns: minmax(0, 1fr); }
+  .nyc__copy { max-width: 40rem; }
+}
+@media (max-width: 520px) {
+  .nyc-card { box-shadow: 6px 6px 0 var(--cobalt-deep); }
+  .nyc-dot--minor, .nyc-map__water-labels { display: none; }
+  .nyc-boro { font-size: 0.56rem; letter-spacing: 0.1em; }
+  .nyc-dot b { font-size: 0.62rem; padding-inline: 0.2rem; }
+  .nyc-dot--flip-sm { flex-direction: row; transform: translate(-0.3rem, -50%); }
+  .nyc-pin b { font-size: 0.98rem; }
+  .nyc-pin small { display: none; }
+  .nyc-card__bar { font-size: 0.6rem; }
+}
