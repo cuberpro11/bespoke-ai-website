@@ -3887,7 +3887,12 @@ body.nav-open .mobile-menu__panel { transform: none; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 2.6rem; }
   .cap-grid { grid-template-columns: repeat(2, 1fr); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
-  .people-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* two-up at 1260px and below: in narrower columns the founder bios outgrow the portraits
+   and stretch every card in the row */
+@media (max-width: 1260px) {
+  .people-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 860px) {
@@ -3962,7 +3967,8 @@ body.nav-open .mobile-menu__panel { transform: none; }
     margin-top: 1.25rem;
   }
   .outcome-grid, .ind-grid, .case-grid, .case-panels, .team-grid, .insight-grid, .demo-preview-grid { grid-template-columns: 1fr; }
-  .people-grid { grid-template-columns: repeat(2, 1fr); }
+  .person-flip__face--back { padding: 1.5rem 1.25rem 4rem; }
+  .person-desc { font-size: 0.9rem; line-height: 1.55; max-width: none; }
   .uc-grid { grid-template-columns: 1fr; }
   .uc-stagewrap { position: static; }
   .uc-appgrid { grid-template-columns: 1fr; }
@@ -3990,14 +3996,16 @@ body.nav-open .mobile-menu__panel { transform: none; }
   .js [data-reveal="right"] { transform: translateY(10px); }
 }
 
+/* one-up on small screens: the portraits are tall, so two columns would crush them */
+@media (max-width: 700px) {
+  .people-grid { grid-template-columns: 1fr; gap: 1rem; max-width: 30rem; margin-inline: auto; }
+}
+
 @media (max-width: 560px) {
   body { font-size: 1rem; }
   .stats-grid { grid-template-columns: 1fr; }
-  /* one-up on phones: the portraits are tall, so two columns would crush them */
-  .people-grid { grid-template-columns: 1fr; gap: 1rem; }
   .person-name { font-size: 1.35rem; }
   .person-role { font-size: 0.64rem; letter-spacing: 0.1em; }
-  .person-desc { font-size: 1rem; max-width: none; }
   .sec-grid { grid-template-columns: 1fr; }
   .cap-grid { grid-template-columns: 1fr; }
   .fin-dash { grid-template-columns: 1fr; }
