@@ -754,6 +754,7 @@ body.nav-open .mobile-menu__panel { transform: none; }
   .mobile-menu__item:nth-child(3) { --i: 2; }
   .mobile-menu__item:nth-child(4) { --i: 3; }
   .mobile-menu__item:nth-child(5) { --i: 4; }
+  .mobile-menu__item:nth-child(6) { --i: 5; }
   .mobile-menu__sub-link {
     opacity: 0;
     transform: translateX(-18px);

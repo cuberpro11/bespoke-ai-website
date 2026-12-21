@@ -1122,6 +1122,55 @@ def scene_demos(s):
         s.ellipse((cx - r, cy - r, cx + r, cy + r), None, outline=0.55 if r == 30 else 0.3, width=3)
 
 
+def site_tex(tier, w=420, h=560):
+    """A website page; each tier adds to the last: site, search bar, assistant."""
+    im, d = tex(w, h, 0.17)
+    d.rectangle([0, 0, w, 32], fill=v(0.32))
+    for k in range(3):
+        d.ellipse([14 + k * 20, 10, 26 + k * 20, 22], fill=v(0.75))
+    # hero photo: a sun over two ridgelines, headline across it
+    d.rectangle([0, 32, w, 250], fill=v(0.3))
+    d.ellipse([w - 150, 62, w - 74, 138], fill=v(0.92))
+    d.polygon([(0, 250), (0, 190), (110, 120), (230, 210), (300, 170), (w, 230), (w, 250)], fill=v(0.5))
+    d.polygon([(0, 250), (0, 226), (170, 196), (w, 240), (w, 250)], fill=v(0.2))
+    d.line([(28, 72), (210, 72)], fill=v(0.98), width=13)
+    d.line([(28, 98), (160, 98)], fill=v(0.98), width=13)
+    for k in range(3):
+        x = 24 + k * 128
+        d.rounded_rectangle([x, 330, x + 112, 430], radius=8, fill=v(0.36))
+        d.line([(x + 12, 452), (x + 92, 452)], fill=v(0.7), width=6)
+        d.line([(x + 12, 472), (x + 70, 472)], fill=v(0.45), width=5)
+    if tier >= 1:  # search bar
+        d.rounded_rectangle([44, 268, w - 44, 312], radius=22, fill=v(0.95))
+        d.ellipse([62, 279, 80, 297], outline=v(0.2), width=4)
+        d.line([(78, 295), (87, 304)], fill=v(0.2), width=4)
+        d.line([(104, 290), (250, 290)], fill=v(0.4), width=6)
+    else:
+        d.line([(28, 290), (300, 290)], fill=v(0.5), width=6)
+    if tier >= 2:  # assistant chat
+        d.rounded_rectangle([170, 352, w - 18, h - 20], radius=16, fill=v(0.1), outline=v(0.85), width=4)
+        d.rounded_rectangle([262, 372, w - 36, 408], radius=12, fill=v(0.92))
+        d.rounded_rectangle([188, 422, 350, 482], radius=12, fill=v(0.42))
+        d.line([(204, 442), (330, 442)], fill=v(0.95), width=6)
+        d.line([(204, 462), (290, 462)], fill=v(0.95), width=6)
+        d.rounded_rectangle([188, 500, w - 36, 526], radius=12, outline=v(0.6), width=3)
+    return im
+
+
+def scene_websites(s):
+    """Websites: three pages side by side, each doing more than the one before."""
+    s.light(1180, 430, 480, 0.55)
+    pages = [
+        (0, [(640, 330), (860, 300), (860, 700), (640, 670)], 0.6),
+        (1, [(880, 268), (1140, 240), (1140, 746), (880, 706)], 0.8),
+        (2, [(1164, 206), (1480, 176), (1480, 800), (1164, 748)], 1.0),
+    ]
+    for tier, q, op in pages:
+        s.poly([(x + 16, y + 22) for x, y in q], 0.02)
+        s.paste_quad(site_tex(tier), q, op)
+        s.line(q + [q[0]], 0.62 * op + 0.25, 2)
+
+
 SCENES = {
     "trading": scene_trading,
     "risk-management": scene_risk,
@@ -1148,6 +1197,7 @@ SCENES = {
     "student-information-systems": scene_sis,
     "enrollment-information-systems": scene_enrollment,
     "demos": scene_demos,
+    "custom-website-design": scene_websites,
 }
 
 

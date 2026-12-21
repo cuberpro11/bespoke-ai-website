@@ -18,7 +18,7 @@ TODAY = datetime.date.today().isoformat()
 # Hubs first, then their children, then the rest — crawl order mirrors the IA.
 # Folders are listed by their first path segment (no trailing slash).
 ORDER = ["/", "/custom-legal-software", "/custom-financial-software", "/custom-real-estate-software", "/custom-edtech-software", "/custom-supply-chain-logistics-software", "/custom-general-service-software",
-         "/custom-software-development-team", "/demos", "/insights", "/contact"]
+         "/custom-website-design", "/custom-software-development-team", "/demos", "/insights", "/contact"]
 
 
 def url_for(rel):

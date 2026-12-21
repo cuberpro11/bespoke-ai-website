@@ -37,6 +37,7 @@ ASSET_PATHS = (
     "assets/css/insights.css",
     "assets/js/insights.js",
     "assets/css/paths.css",
+    "assets/css/websites.css",
 )
 
 

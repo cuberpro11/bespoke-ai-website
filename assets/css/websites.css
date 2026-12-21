@@ -1,0 +1,295 @@
+/* ==========================================================================
+   WEBSITES page
+   .wv  one customer's visit: four steps beside a pinned window
+   .wt  one checklist across the three tiers
+   .wl  links into the solutions pages, .wd  demo cards
+   No script here: motion hangs off [data-steps] .is-active and
+   [data-reveal] .is-visible, both set in site.js.
+   ========================================================================== */
+
+.halftone--scene { object-position: 70% center; }
+
+.wt-section {
+  --wt-tint: #f2f5fd;
+  /* scrolled nav height, plus room for the badge that overhangs the names */
+  --wt-pin: calc(74px + 0.9rem);
+}
+
+.wt-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The checklist. Every box starts blank; ticks draw in left to right as each
+   row scrolls into view, so the columns visibly fill up toward the right. */
+.wt { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.wt th, .wt td { position: relative; padding: 1.05rem 1.25rem; text-align: center; vertical-align: middle; font-weight: 400; }
+.wt tr > :first-child { width: 31%; padding-left: 0; text-align: left; }
+.wt tbody tr > *, .wt-total > * { border-top: 1px solid var(--line-light); }
+.wt tbody tr > * { transition: background-color var(--fast) ease-out; }
+.wt tbody th { font-size: 1.05rem; line-height: 1.4; color: var(--ink-900); }
+
+/* recommended column: one tinted, outlined strip from name to button */
+.wt tr > :nth-child(3) {
+  background-color: var(--wt-tint);
+  border-inline: 1.5px solid var(--cobalt);
+}
+.wt-cta > :nth-child(3) { border-bottom: 1.5px solid var(--cobalt); border-radius: 0 0 16px 16px; }
+
+/* tier names stay pinned under the nav while the list scrolls; rows fade out
+   beneath them rather than being sliced off */
+.wt .wt-names > * {
+  position: sticky;
+  top: var(--wt-pin);
+  z-index: 3;
+  padding-block: 1.7rem 0.4rem;
+  vertical-align: top;
+  border: 0;
+  background: var(--white);
+}
+/* the fade hangs below the cell, over the price row's own top padding */
+.wt .wt-names > *::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 -0.9rem;
+  background: linear-gradient(var(--white), transparent);
+}
+.wt .wt-names > :nth-child(3) { border: 0; background: linear-gradient(var(--white) 1.2rem, transparent 1.2rem); }
+/* fills the gap between the nav and the pinned names */
+.wt .wt-names > *::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem 0 100%;
+  background: var(--white);
+}
+/* top of the recommended strip, drawn on its own layer so its round corners
+   sit on white instead of on the rows passing behind */
+.wt .wt-names > :nth-child(3)::after {
+  inset: 0 0 -0.9rem;
+  z-index: -1;
+  border: solid var(--cobalt);
+  border-width: 1.5px 1.5px 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--wt-tint);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 0.9rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 0.9rem), transparent);
+}
+.wt-name { display: block; font-family: var(--serif); font-size: clamp(1.3rem, 1.9vw, 1.7rem); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; color: var(--ink-900); }
+.wt-badge {
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translate(-50%, -50%);
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wt .wt-prices > * { padding-block: 0.9rem 2.2rem; vertical-align: top; }
+.wt-prices th { font-size: 1.05rem; line-height: 1.4; padding-top: 1.65rem !important; }
+.wt-prices th span { display: block; color: var(--ink-600); }
+.wt-price { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 3.6vw, 3.2rem); line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink-900); }
+.wt-mo { display: block; max-width: 17em; margin: 0.5rem auto 0; font-size: 0.92rem; line-height: 1.5; text-wrap: balance; color: var(--ink-600); }
+
+.wt .wt-group > * { padding-block: 2.1rem 0.75rem; }
+.wt .wt-group th { font-size: 0.95rem; font-weight: 600; color: var(--cobalt); }
+.wt tbody:first-of-type .wt-group > * { border-top-color: var(--line-light-strong); }
+
+/* the boxes */
+.wt-box {
+  display: inline-grid;
+  place-items: center;
+  width: 1.85rem; height: 1.85rem;
+  vertical-align: middle;
+  border: 1.5px solid var(--ink-400);
+  border-radius: 7px;
+  background: var(--white);
+}
+.wt-box.is-on { border-color: var(--cobalt); background: var(--cobalt); }
+.wt-box svg { width: 100%; height: 100%; }
+.wt-box path { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+
+.wt .wt-total > * { padding-block: 1.5rem 1rem; border-top-color: var(--line-light-strong); color: var(--ink-600); }
+.wt .wt-total th { font-size: 1.05rem; color: var(--ink-900); }
+.wt-total b { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: var(--ink-900); }
+.wt .wt-cta > * { padding-block: 0.5rem 1.8rem; }
+
+@media (hover: hover) {
+  .wt tbody tr:not(.wt-group):hover > * { background-color: var(--paper); }
+  .wt tbody tr:not(.wt-group):hover > :nth-child(3) { background-color: #e7edfc; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --i is the row's place in its group (site.js), --c the column */
+  .js .wt-box.is-on,
+  .js .wt-box.is-on path { transition: background-color 240ms ease-out, border-color 240ms ease-out, stroke-dashoffset 380ms var(--ease-out); }
+  .js .wt-box.is-on { transition-delay: calc(var(--i, 0) * 80ms + var(--c) * 200ms + 420ms); }
+  .js .wt-box.is-on path { transition-delay: calc(var(--i, 0) * 80ms + var(--c) * 200ms + 500ms); }
+  .js [data-reveal]:not(.is-visible) .wt-box.is-on { border-color: var(--ink-400); background: var(--white); }
+  .js [data-reveal]:not(.is-visible) .wt-box.is-on path { stroke-dashoffset: 1; }
+
+  .motion-fallback .wt-box.is-on { border-color: var(--cobalt) !important; background: var(--cobalt) !important; }
+  .motion-fallback .wt-box.is-on path { stroke-dashoffset: 0 !important; }
+}
+
+/* Phones: same table as a three-column grid. Each label takes its own line
+   above its three boxes, and the tint runs down the middle behind them. */
+@media (max-width: 760px) {
+  .wt { display: block; background: linear-gradient(90deg, transparent 33.333%, var(--wt-tint) 33.333% 66.666%, transparent 66.666%); }
+  .wt thead, .wt tbody, .wt tfoot { display: contents; }
+  .wt tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wt tr > * { padding: 0.35rem 0.4rem 1rem; }
+  .wt tr > :first-child { grid-column: 1 / -1; width: auto; padding: 0.95rem 0 0.5rem; text-align: center; }
+  .wt tr > :nth-child(3) { border-inline: 0; background: none; }
+  .wt td:first-child { display: none; }
+  .wt tbody tr > :not(:first-child), .wt-total > :not(:first-child) { border-top: 0; }
+  .wt .wt-group > td { display: none; }
+  .wt .wt-group > :first-child { padding-block: 1.8rem 0.5rem; }
+
+  .wt .wt-names { position: sticky; top: var(--wt-pin); z-index: 3; border-bottom: 1px solid var(--line-light-strong); background: var(--white); }
+  .wt .wt-names > * { position: relative; top: auto; padding: 1.1rem 0.35rem 0.7rem; background: none; }
+  .wt .wt-names > :nth-child(3) { background: var(--wt-tint); }
+  .wt .wt-names > *::after { content: none; }
+  .wt-cta > :nth-child(3) { border: 0; border-radius: 0; }
+  .wt-name { font-size: 1.02rem; line-height: 1.2; }
+  .wt-badge { padding: 0.32rem 0.6rem; font-size: 0.68rem; }
+  .wt .wt-prices > * { padding-block: 0.2rem 1.4rem; }
+  .wt .wt-prices > :first-child { padding-block: 1.1rem 0.2rem !important; }
+  .wt-prices th span { display: inline; }
+  .wt-prices th span::before { content: ", "; margin-left: -0.05em; }
+  .wt-price { font-size: 1.6rem; }
+  .wt-mo { font-size: 0.8rem; line-height: 1.4; }
+  .wt .wt-total > :first-child { padding-block: 1.3rem 0.2rem; }
+  .wt .wt-cta > * { padding: 0.4rem 0.3rem 1.2rem; }
+  .wt-cta .btn { padding: 0.85rem 0; width: 100%; justify-content: center; font-size: 0.88rem; }
+}
+
+/* --------------------------------------------------------------------------
+   One visit. The active step sets --on on its scene, and everything inside
+   reads it: 0 is waiting, 1 is arrived. --n is the order pieces arrive in.
+   -------------------------------------------------------------------------- */
+.wv { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); }
+.wv-stage { order: 2; align-self: start; position: sticky; top: calc(var(--nav-h) + 1.5rem); container-type: inline-size; }
+.wv .step-list { align-content: start; padding-bottom: 6rem; } /* keeps the window pinned through step four */
+.wv .step-item { min-height: 19rem; align-content: center; }
+.wv .step-item:first-child { border-top: 0; }
+.wv .step-item:last-child { border-bottom: 0; }
+.wv .step-item h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.01em; }
+.wv .step-tags span { font-size: 0.8rem; letter-spacing: 0; }
+
+.wv-win {
+  overflow: hidden;
+  border: 1px solid var(--line-light);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 34px 70px -44px rgba(12, 26, 58, 0.5);
+  font-size: clamp(11px, 2.5cqi, 16px);
+  line-height: 1.4;
+}
+.wv-view { position: relative; height: clamp(15rem, 74cqi, 33rem); overflow: hidden; background: var(--white); }
+.wv-scene { --on: 0; position: absolute; inset: 0; opacity: var(--on); }
+.wv:has(.step-item:nth-child(1).is-active) .wv-scene:nth-child(1),
+.wv:has(.step-item:nth-child(2).is-active) .wv-scene:nth-child(2),
+.wv:has(.step-item:nth-child(3).is-active) .wv-scene:nth-child(3),
+.wv:has(.step-item:nth-child(4).is-active) .wv-scene:nth-child(4),
+.wv:not(:has(.is-active)) .wv-scene:nth-child(2) { --on: 1; }
+@supports not selector(:has(*)) { .wv-scene:nth-child(2) { --on: 1; } }
+.wv-in { opacity: var(--on); transform: translateY(calc((1 - var(--on)) * 1em)); }
+
+/* scene 1: a search, then the listing */
+.wv-scene--find { display: flex; flex-direction: column; gap: 1.1em; padding: 1.4em; }
+.wv-search { display: flex; align-items: center; gap: 0.7em; padding: 0.7em 1.1em; border: 1px solid var(--line-light-strong); border-radius: 99px; font-size: 1.1em; color: var(--ink-900); }
+.wv-search svg { width: 1.2em; height: 1.2em; color: var(--ink-600); }
+.wv-type { clip-path: inset(0 calc((1 - var(--on)) * 100%) 0 0); }
+.wv-map { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 12px; }
+.wv-map__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wv-pin { position: absolute; left: 68%; top: 20%; width: 2.7em; opacity: var(--on); transform: translateY(calc((1 - var(--on)) * -5em)); }
+.wv-place { position: absolute; left: 1em; bottom: 1em; display: grid; gap: 0.15em; padding: 1em 1.2em; border-radius: 12px; background: var(--white); box-shadow: 0 14px 34px -16px rgba(12, 26, 58, 0.45); }
+.wv-place b { font-family: var(--serif); font-weight: 500; font-size: 1.45em; line-height: 1.2; color: var(--ink-900); }
+.wv-place span { color: var(--ink-600); }
+.wv-place p { display: flex; gap: 0.45em; margin-top: 0.6em; }
+.wv-place i { padding: 0.25em 0.8em; border-radius: 99px; background: #e7edfc; font-style: normal; font-weight: 500; color: var(--cobalt); }
+
+/* scene 2: the business's own site, in its own colours */
+.wv-scene--site { background: #fbf5ea; color: #3a2414; }
+.wv-site { display: flex; flex-direction: column; height: 100%; }
+.wv-site__nav { display: flex; align-items: center; gap: 1.4em; padding: 0.9em 1.5em; }
+.wv-site__nav b { margin-right: auto; font-family: var(--serif); font-weight: 500; font-size: 1.35em; }
+.wv-site__hero { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.wv-photo { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(calc(1.14 - var(--on) * 0.14)); }
+.wv-site__h { position: absolute; left: 0.75em; top: 0.7em; font-family: var(--serif); font-size: 2.5em; line-height: 1.05; letter-spacing: -0.02em; color: #fff6e6; }
+@container (max-width: 480px) { .wv-boule { display: none; } } /* no room beside the headline */
+.wv-site__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; padding: 1.2em 1.5em; }
+.wv-site__row p { padding: 0.8em 0.8em 0.6em; border-radius: 10px; background: #f3e6cf; text-align: center; }
+.wv-site__row svg { height: 2.7em; margin: 0 auto 0.5em; }
+
+/* scene 3: the assistant */
+.wv-scene--chat { display: grid; place-items: center; padding: 1.2em; background: #f1e6d3; }
+.wv-chat { display: grid; gap: 0.65em; width: min(100%, 27em); padding: 0 1.1em 1.2em; overflow: hidden; border-radius: 16px; background: var(--white); box-shadow: 0 26px 54px -28px rgba(58, 36, 20, 0.5); }
+.wv-chat__top { margin: 0 -1.1em 0.3em; padding: 0.75em 1.1em; background: #3a2414; font-weight: 500; color: #fff6e6; }
+.wv-msg { justify-self: start; max-width: 86%; padding: 0.55em 0.95em; border-radius: 1.1em 1.1em 1.1em 0.3em; background: var(--paper); color: var(--ink-900); }
+.wv-msg--you { justify-self: end; border-radius: 1.1em 1.1em 0.3em 1.1em; background: #dba25a; color: #2a1a0e; }
+
+/* scene 4: the lead, at night */
+.wv-scene--lead { display: grid; place-items: center; padding: 1.2em; background: radial-gradient(90% 90% at 50% 0%, #22305e, var(--navy-950)); }
+.wv-lead { width: min(100%, 27em); padding: 1.3em 1.5em; border-radius: 16px; background: var(--white); box-shadow: 0 30px 60px -24px #000; color: var(--ink-900); }
+.wv-lead__top { display: flex; justify-content: space-between; color: var(--ink-600); }
+.wv-lead__top b { font-weight: 600; color: var(--cobalt); }
+.wv-lead__q { margin: 0.25em 0 0.45em; font-family: var(--serif); font-size: 2em; line-height: 1.15; }
+.wv-lead dl { margin: 0; }
+.wv-lead dl div { display: flex; justify-content: space-between; gap: 1em; padding: 0.55em 0; border-top: 1px solid var(--line-light); }
+.wv-lead dt { color: var(--ink-600); }
+.wv-lead dd { margin: 0; font-weight: 500; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wv-scene { transition: opacity 320ms ease-out; }
+  /* arrive in order, leave at once */
+  .wv-in { transition: opacity 420ms ease-out, transform 520ms var(--ease-out); transition-delay: calc(var(--n) * var(--on) * 110ms); }
+  .wv-type { transition: clip-path 760ms steps(14); transition-delay: calc(var(--on) * 250ms); }
+  .wv-pin { transition: opacity 160ms ease-out, transform 520ms cubic-bezier(0.3, 1.5, 0.5, 1); transition-delay: calc(var(--on) * 980ms); }
+  .wv-photo { transition: transform 2.4s var(--ease-out); }
+}
+
+/* Phones: the window pins under the nav and the steps pass beneath it */
+@media (max-width: 860px) {
+  .wv { display: block; }
+  .wv-stage { top: 60px; z-index: 2; margin-inline: calc(var(--gutter) * -1); padding: calc(14px + 0.8rem) var(--gutter) 0; background: linear-gradient(var(--paper) calc(100% - 2rem), transparent); }
+  .wv-view { height: clamp(14.5rem, 68cqi, 24rem); }
+  .wv .step-list { padding-bottom: 0; }
+  .wv .step-item { min-height: 17rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Links into the solutions pages
+   -------------------------------------------------------------------------- */
+.wl-row { grid-template-columns: minmax(0, 1fr) auto; transition: background-color var(--mid) ease-out; }
+.wl-row h3 { font-size: clamp(1.5rem, 2.7vw, 2.2rem); line-height: 1.2; transition: transform var(--mid) var(--ease-out); }
+.wl-row__go { font-weight: 500; color: var(--t-dim); transition: color var(--fast) ease-out; }
+.wl-row .arr { display: inline-block; margin-left: 0.35rem; transition: transform var(--mid) var(--ease-out); }
+.wl-row:hover { background-color: rgba(172, 174, 182, 0.06); }
+.wl-row:hover .wl-row__go { color: var(--t-bright); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wl-row:hover h3 { transform: translateX(0.6rem); }
+  .wl-row:hover .arr { transform: translateX(0.3rem); }
+}
+.wl-hubs { display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem; margin-top: 2.4rem; }
+.wl-hubs p { color: var(--t-dim); }
+.wl-hubs ul { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0; padding: 0; list-style: none; }
+.wl-hubs a { font-weight: 500; color: var(--t-bright); }
+@media (max-width: 760px) {
+  .wl-row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding-block: 1.5rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Demo cards, two across
+   -------------------------------------------------------------------------- */
+.wd .demo-preview-grid { max-width: none; }
+@media (min-width: 861px) { .wd .demo-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wd-all { margin-top: 2.2rem; }

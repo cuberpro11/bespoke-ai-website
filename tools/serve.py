@@ -30,6 +30,7 @@ WATCH = (
     "assets/js/insights.js",
     "insights/articles.json",
     "assets/css/paths.css",
+    "assets/css/websites.css",
 )
 
 _lock = threading.Lock()
