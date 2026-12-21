@@ -186,14 +186,14 @@
 
 .wv-win {
   overflow: hidden;
-  border: 1px solid var(--line-light);
+  border: 1px solid rgba(10, 10, 12, 0.16);
   border-radius: 16px;
   background: var(--white);
   box-shadow: 0 34px 70px -44px rgba(12, 26, 58, 0.5);
   font-size: clamp(11px, 2.5cqi, 16px);
   line-height: 1.4;
 }
-.wv-view { position: relative; height: clamp(15rem, 74cqi, 33rem); overflow: hidden; background: var(--white); }
+.wv-view { position: relative; height: clamp(15rem, 74cqi, 33rem); overflow: hidden; background: var(--paper); }
 .wv-scene { --on: 0; position: absolute; inset: 0; opacity: var(--on); }
 .wv:has(.step-item:nth-child(1).is-active) .wv-scene:nth-child(1),
 .wv:has(.step-item:nth-child(2).is-active) .wv-scene:nth-child(2),
@@ -203,50 +203,89 @@
 @supports not selector(:has(*)) { .wv-scene:nth-child(2) { --on: 1; } }
 .wv-in { opacity: var(--on); transform: translateY(calc((1 - var(--on)) * 1em)); }
 
+/* The scenes share the look of the site's own demos (demos/dispatch,
+   demos/hotel-operations): porcelain canvas, white hairline cards, serif names,
+   small caps labels, cobalt for whatever is active. */
+.wv-card { border: 1px solid var(--line-light); border-radius: 12px; background: var(--white); box-shadow: 0 10px 28px -18px rgba(12, 16, 28, 0.28); }
+.wv-bar { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.8em 1.5em; border-bottom: 1px solid var(--line-light); background: var(--white); color: var(--ink-900); }
+.wv-bar b { font-family: var(--serif); font-weight: 500; font-size: 1.35em; }
+.wv-chip { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.2em 0.75em; border-radius: 99px; background: color-mix(in srgb, var(--cobalt) 9%, transparent); font-size: 0.9em; font-weight: 500; color: var(--cobalt); }
+.wv-chip::before { content: ""; width: 0.45em; height: 0.45em; border-radius: 50%; background: currentColor; }
+.wv-lbl, .wv-lead dt { font-size: 0.74em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t-faint); }
+
 /* scene 1: a search, then the listing */
 .wv-scene--find { display: flex; flex-direction: column; gap: 1.1em; padding: 1.4em; }
-.wv-search { display: flex; align-items: center; gap: 0.7em; padding: 0.7em 1.1em; border: 1px solid var(--line-light-strong); border-radius: 99px; font-size: 1.1em; color: var(--ink-900); }
+.wv-search { display: flex; align-items: center; gap: 0.7em; padding: 0.7em 1.1em; border: 1px solid var(--line-light-strong); border-radius: 99px; background: var(--white); font-size: 1.1em; color: var(--ink-900); }
 .wv-search svg { width: 1.2em; height: 1.2em; color: var(--ink-600); }
 .wv-type { clip-path: inset(0 calc((1 - var(--on)) * 100%) 0 0); }
-.wv-map { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 12px; }
+/* drawn like the New York map on the home page (.nyc-map) */
+.wv-map { position: relative; flex: 1; min-height: 0; overflow: hidden; border: 1px solid var(--line-light); border-radius: 12px; background: var(--white); }
 .wv-map__art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.wv-pin { position: absolute; left: 68%; top: 20%; width: 2.7em; opacity: var(--on); transform: translateY(calc((1 - var(--on)) * -5em)); }
+.wv-map__land path { fill: #f4f4f2; stroke: color-mix(in srgb, var(--cobalt) 32%, transparent); stroke-width: 1; }
+.wv-map__land .wv-map__here { fill: var(--white); stroke: var(--cobalt); stroke-width: 1.6; }
+#wv-dots circle { fill: color-mix(in srgb, var(--ink-900) 10%, transparent); }
+.wv-map__water { fill: color-mix(in srgb, var(--cobalt) 17%, #ffffff); stroke: color-mix(in srgb, var(--cobalt) 42%, transparent); stroke-width: 1.2; }
+.wv-map__st { font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--ink-600); }
+.wv-map__river { font-family: var(--serif); font-style: italic; font-size: 11px; fill: color-mix(in srgb, var(--cobalt) 70%, var(--ink-600)); }
+.wv-pin { opacity: var(--on); transform: translateY(calc((1 - var(--on)) * -50px)); }
+.wv-pin circle { fill: color-mix(in srgb, var(--cobalt) 18%, transparent); }
+.wv-pin circle:nth-child(2) { fill: color-mix(in srgb, var(--cobalt) 60%, #ffffff); }
+.wv-pin circle:nth-child(3) { fill: var(--ink-900); }
 .wv-place { position: absolute; left: 1em; bottom: 1em; display: grid; gap: 0.15em; padding: 1em 1.2em; border-radius: 12px; background: var(--white); box-shadow: 0 14px 34px -16px rgba(12, 26, 58, 0.45); }
 .wv-place b { font-family: var(--serif); font-weight: 500; font-size: 1.45em; line-height: 1.2; color: var(--ink-900); }
 .wv-place span { color: var(--ink-600); }
 .wv-place p { display: flex; gap: 0.45em; margin-top: 0.6em; }
 .wv-place i { padding: 0.25em 0.8em; border-radius: 99px; background: #e7edfc; font-style: normal; font-weight: 500; color: var(--cobalt); }
 
-/* scene 2: the business's own site, in its own colours */
-.wv-scene--site { background: #fbf5ea; color: #3a2414; }
-.wv-site { display: flex; flex-direction: column; height: 100%; }
-.wv-site__nav { display: flex; align-items: center; gap: 1.4em; padding: 0.9em 1.5em; }
+/* scene 2: the business's own site. Its shopfront is engraved like the page
+   heroes, printed on porcelain (tools/make-hero-art.py bakery). */
+.wv-site { display: flex; flex-direction: column; height: 100%; color: var(--ink-900); }
+.wv-site__nav { display: flex; align-items: center; gap: 1.4em; padding: 0.9em 1.5em; border-bottom: 1px solid var(--line-light); background: var(--white); }
 .wv-site__nav b { margin-right: auto; font-family: var(--serif); font-weight: 500; font-size: 1.35em; }
 .wv-site__hero { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-.wv-photo { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(calc(1.14 - var(--on) * 0.14)); }
-.wv-site__h { position: absolute; left: 0.75em; top: 0.7em; font-family: var(--serif); font-size: 2.5em; line-height: 1.05; letter-spacing: -0.02em; color: #fff6e6; }
-@container (max-width: 480px) { .wv-boule { display: none; } } /* no room beside the headline */
-.wv-site__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; padding: 1.2em 1.5em; }
-.wv-site__row p { padding: 0.8em 0.8em 0.6em; border-radius: 10px; background: #f3e6cf; text-align: center; }
-.wv-site__row svg { height: 2.7em; margin: 0 auto 0.5em; }
+.wv-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform-origin: 75% 60%; transform: scale(calc(1.1 - var(--on) * 0.1)); }
+.wv-site__h { position: absolute; left: 0.6em; bottom: 0.55em; font-family: var(--serif); font-size: 2.5em; line-height: 1.05; letter-spacing: -0.02em; color: var(--ink-900); }
+@container (max-width: 480px) { .wv-site__h { font-size: 1.95em; left: 0.8em; } } /* clear of the awning */
+.wv-site__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; padding: 1.2em 1.5em; border-top: 1px solid var(--line-light); }
+.wv-site__row p { padding: 0.8em 0.8em 0.6em; border: 1px solid var(--line-light); border-radius: 10px; background: var(--white); text-align: center; }
+.wv-site__row svg { height: 2.7em; margin: 0 auto 0.5em; color: color-mix(in srgb, var(--cobalt) 72%, #ffffff); }
 
 /* scene 3: the assistant */
-.wv-scene--chat { display: grid; place-items: center; padding: 1.2em; background: #f1e6d3; }
-.wv-chat { display: grid; gap: 0.65em; width: min(100%, 27em); padding: 0 1.1em 1.2em; overflow: hidden; border-radius: 16px; background: var(--white); box-shadow: 0 26px 54px -28px rgba(58, 36, 20, 0.5); }
-.wv-chat__top { margin: 0 -1.1em 0.3em; padding: 0.75em 1.1em; background: #3a2414; font-weight: 500; color: #fff6e6; }
-.wv-msg { justify-self: start; max-width: 86%; padding: 0.55em 0.95em; border-radius: 1.1em 1.1em 1.1em 0.3em; background: var(--paper); color: var(--ink-900); }
-.wv-msg--you { justify-self: end; border-radius: 1.1em 1.1em 0.3em 1.1em; background: #dba25a; color: #2a1a0e; }
+.wv-scene--chat, .wv-scene--lead { display: flex; flex-direction: column; }
+.wv-scene > .wv-card { flex: 1; min-height: 0; margin: 1.4em 1.5em; }
+.wv-chat { display: flex; flex-direction: column; gap: 0.65em; padding: 1.2em 1.4em; }
+.wv-chat .wv-lbl { margin-bottom: 0.3em; }
+.wv-msg { align-self: flex-start; max-width: 76%; padding: 0.55em 0.95em; border: 1px solid var(--line-light); border-radius: 14px 14px 14px 4px; background: var(--paper-2); color: var(--ink-900); }
+.wv-msg--you { align-self: flex-end; border-color: var(--cobalt); border-radius: 14px 14px 4px 14px; background: var(--cobalt); color: var(--white); }
+.wv-ask { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: 0.4em 0.4em 0.4em 1em; border: 1px solid var(--line-light-strong); border-radius: 10px; color: var(--ink-400); }
+.wv-ask i { padding: 0.4em 1em; border-radius: 7px; background: var(--cobalt); font-style: normal; font-weight: 500; color: var(--white); }
 
-/* scene 4: the lead, at night */
-.wv-scene--lead { display: grid; place-items: center; padding: 1.2em; background: radial-gradient(90% 90% at 50% 0%, #22305e, var(--navy-950)); }
-.wv-lead { width: min(100%, 27em); padding: 1.3em 1.5em; border-radius: 16px; background: var(--white); box-shadow: 0 30px 60px -24px #000; color: var(--ink-900); }
-.wv-lead__top { display: flex; justify-content: space-between; color: var(--ink-600); }
-.wv-lead__top b { font-weight: 600; color: var(--cobalt); }
-.wv-lead__q { margin: 0.25em 0 0.45em; font-family: var(--serif); font-size: 2em; line-height: 1.15; }
-.wv-lead dl { margin: 0; }
-.wv-lead dl div { display: flex; justify-content: space-between; gap: 1em; padding: 0.55em 0; border-top: 1px solid var(--line-light); }
-.wv-lead dt { color: var(--ink-600); }
-.wv-lead dd { margin: 0; font-weight: 500; }
+/* scene 4: the lead, in an inbox like the dispatch console */
+.wv-desk { display: grid; grid-template-columns: 37% minmax(0, 1fr); overflow: hidden; }
+.wv-list { border-right: 1px solid var(--line-light); background: var(--paper); }
+.wv-list p { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15em 0.6em; padding: 0.95em 1.1em; border-bottom: 1px solid var(--line-light); }
+.wv-list .is-on { background: color-mix(in srgb, var(--cobalt) 10%, var(--white)); box-shadow: inset 3px 0 0 var(--cobalt); }
+.wv-list b { font-weight: 600; color: var(--ink-900); }
+.wv-list span { font-size: 0.86em; line-height: 1.65; color: var(--t-faint); }
+.wv-list em { grid-column: 1 / -1; overflow: hidden; font-style: normal; font-size: 0.93em; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-600); }
+.wv-lead { padding: 1.4em 1.6em; color: var(--ink-900); }
+.wv-lead__q { font-family: var(--serif); font-weight: 500; font-size: 1.85em; line-height: 1.15; }
+.wv-lead__sub { margin-top: 0.2em; color: var(--t-faint); }
+.wv-lead dl { display: grid; gap: 1.05em; margin: 1.5em 0 0; }
+.wv-lead dt { margin-bottom: 0.3em; }
+.wv-lead dd { margin: 0; }
+.wv-mono { font-family: var(--mono); font-size: 0.95em; }
+
+/* small windows keep the essentials */
+@container (max-width: 480px) {
+  .wv-scene > .wv-card { margin: 0.9em 1em; }
+  .wv-chat { gap: 0.5em; padding: 0.9em 1em; }
+  .wv-msg { max-width: 88%; padding: 0.42em 0.85em; }
+  .wv-chat .wv-lbl, .wv-ask, .wv-list { display: none; }
+  .wv-desk { grid-template-columns: minmax(0, 1fr); }
+  .wv-lead { padding: 1.1em 1.3em; }
+  .wv-lead dl { grid-template-columns: 1fr 1fr; gap: 0.9em 1em; margin-top: 1.1em; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .wv-scene { transition: opacity 320ms ease-out; }
@@ -261,8 +300,11 @@
 @media (max-width: 860px) {
   .wv { display: block; }
   .wv-stage { top: 60px; z-index: 2; margin-inline: calc(var(--gutter) * -1); padding: calc(14px + 0.8rem) var(--gutter) 0; background: linear-gradient(var(--paper) calc(100% - 2rem), transparent); }
-  .wv-view { height: clamp(14.5rem, 68cqi, 24rem); }
+  .wv-view { height: clamp(15.75rem, 68cqi, 26.5rem); }
   .wv .step-list { padding-bottom: 0; }
+  /* the window is shorter here, so its contents spread sideways */
+  .wv-ask { display: none; }
+  .wv-lead dl { grid-template-columns: 1fr 1fr; gap: 1.1em; }
   .wv .step-item { min-height: 17rem; }
 }
 

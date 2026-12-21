@@ -4,8 +4,8 @@
 
 **In short:**
 - **New page:** `/custom-website-design` explains how a website helps a business, compares our three tiers, and links on to the solutions and demos pages.
-- **How it helps:** four steps beside a pinned browser window that follows one customer from a search to an inquiry in your inbox. The bakery in it is a made-up example.
-- **Tiers:** one checklist. Every box starts blank and ticks fill in from left to right as each row scrolls into view.
+- **How it helps:** four steps beside a pinned browser window that follows one customer from a search to an inquiry in your inbox. The bakery in it is a made-up example, styled like our own demos: pale canvas, white cards, grey and cobalt chat bubbles, and an inquiry inbox like the dispatch console. The map follows the home page's New York map and the shopfront is engraved like the page heroes, on a light ground.
+- **Tiers:** one checklist. Prices are plain numbers, with no dollar signs or commas. Every box starts blank and ticks fill in from left to right as each row scrolls into view.
 - **Menu and footer:** "Websites" sits after Solutions in the main and mobile menus, and under Company in the footer, on every page.
 
 ### Copy
@@ -17,9 +17,9 @@
   - They get an answer: "Are you open Sunday?" "Do you cater for fifty?" The assistant replies on the spot, before the customer looks elsewhere.
   - You get the lead: Names, numbers and requests are collected and passed to you, even at eleven at night.
 - **Three ways to build it.** (the tiers)
-- **Showcase Website:** $4,900 one-time build, + about $150/mo for hosting, domain and basic maintenance. 4 of 9 included.
-- **Website + Search (recommended):** $11,400, + $750/mo for 6 months, then standard hosting and upkeep only. 7 of 9 included.
-- **Website + Search + AI Assistant:** $15,900, + $950/mo for 6 months, then $350/mo for AI and hosting. 9 of 9 included.
+- **Showcase Website:** 4900 one-time build, + about 150/mo for hosting, domain and basic maintenance. 4 of 9 included.
+- **Website + Search (recommended):** 11400, + 750/mo for 6 months, then standard hosting and upkeep only. 7 of 9 included.
+- **Website + Search + AI Assistant:** 15900, + 950/mo for 6 months, then 350/mo for AI and hosting. 9 of 9 included.
 - **Checklist, The website (all tiers):** Custom animated design; Photography and hero video; Google Maps upgrade; Hosting, domain and maintenance.
 - **Checklist, Getting found (second and third tiers):** Google search optimization; Visibility in AI answers; Six months of active optimization.
 - **Checklist, AI assistant (third tier):** Answers customer questions; Captures leads day and night.

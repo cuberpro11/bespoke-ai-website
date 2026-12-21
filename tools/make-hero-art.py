@@ -1171,6 +1171,68 @@ def scene_websites(s):
         s.line(q + [q[0]], 0.62 * op + 0.25, 2)
 
 
+def loaf(s, x, y, w, h, val, cuts):
+    """A domed loaf standing on a shelf at (x, y), scored across the top."""
+    pts = [(x + w / 2 - w / 2 * math.cos(a), y - h * math.sin(a) ** 0.7) for a in [math.pi * k / 24 for k in range(25)]]
+    s.poly(pts, val)
+    for k in range(cuts):
+        cx = x + w * (k + 1) / (cuts + 1)
+        s.line([(cx - w * 0.05, y - h * 0.78), (cx + w * 0.05, y - h * 0.4)], 0.12, 4)
+
+
+def scene_bakery(s):
+    """The example bakery on the websites page: its shopfront, lit before dawn."""
+    s.light(1090, 600, 400, 0.42)
+    # neighbours, asleep
+    s.rect((-20, 330, 330, 880), 0.1)
+    s.rect((330, 240, 640, 880), 0.13)
+    for bx, by in ((40, 400), (180, 400), (390, 320), (520, 320), (40, 560), (180, 560), (390, 500), (520, 500)):
+        s.rect((bx, by, bx + 78, by + 110), 0.03, outline=0.2, width=3)
+    # facade, cornice, sign
+    s.rect((660, 170, 1500, 880), 0.24)
+    s.rect((640, 150, 1520, 186), 0.42)
+    for k in range(3):
+        s.rect((750 + k * 260, 206, 880 + k * 260, 262), 0.05, outline=0.36, width=3)
+    s.rect((700, 286, 1460, 372), 0.07, outline=0.6, width=4)
+    s.text((1080, 330), "LINDEN  &  RYE", 56, 0.98, "serif-b", anchor="mm")
+    # display window, glowing
+    x0, y0, x1, y1 = 712, 470, 1210, 806
+    s.rect((x0, y0, x1, y1), 0.6)
+    s.gd.rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], fill=v(0.34))
+    for lx in (836, 1086):
+        s.line([(lx, 480), (lx, 520)], 0.12, 4)
+        s.poly([(lx - 30, 548), (lx + 30, 548), (lx + 12, 518), (lx - 12, 518)], 0.12)
+        s.ellipse((lx - 13, 542, lx + 13, 566), 1)
+    for sy in (670, 780):
+        s.rect((x0, sy, x1, sy + 9), 0.1)
+    for lx, lw, lh, c in ((736, 104, 58, 3), (858, 84, 66, 2), (960, 126, 56, 4), (1106, 84, 64, 2)):
+        loaf(s, lx, 670, lw, lh, 0.3, c)
+    for lx, lw, lh, c in ((730, 128, 62, 4), (876, 92, 70, 2), (986, 92, 70, 2), (1096, 100, 60, 3)):
+        loaf(s, lx, 780, lw, lh, 0.3, c)
+    s.rect((x0, y0, x1, y1), None, outline=0.12, width=12)
+    s.line([(961, y0), (961, 600)], 0.12, 7)
+    # door
+    s.rect((1256, 470, 1448, 880), 0.09, outline=0.5, width=5)
+    s.rect((1286, 504, 1418, 760), 0.62)
+    s.gd.rectangle([1286 * SS, 504 * SS, 1418 * SS, 760 * SS], fill=v(0.3))
+    s.rect((1306, 590, 1398, 646), 0.1)
+    s.text((1352, 618), "BREAD", 24, 0.95, "serif-b", anchor="mm")
+    s.ellipse((1270, 680, 1282, 706), 0.95)
+    # striped awning over both, with a scalloped edge
+    n, ax, bx = 20, 690, 1470
+    step = (bx - ax) / n
+    for k in range(n):
+        a, b = ax + k * step, ax + (k + 1) * step
+        val = 0.86 if k % 2 else 0.2
+        s.poly([(lerp(a, 1080, 0.05), 392), (lerp(b, 1080, 0.05), 392), (b, 470), (a, 470)], val)
+        s.ellipse((a, 454, b, 490), val)
+    # pavement, with the window's light lying across it
+    s.rect((-20, 880, W + 20, H + 20), 0.1)
+    s.rect((-20, 880, W + 20, 890), 0.34)
+    s.poly([(712, 892), (1210, 892), (1300, H + 20), (600, H + 20)], 0.3)
+    s.poly([(1286, 892), (1418, 892), (1490, H + 20), (1290, H + 20)], 0.26)
+
+
 SCENES = {
     "trading": scene_trading,
     "risk-management": scene_risk,
@@ -1200,11 +1262,35 @@ SCENES = {
     "custom-website-design": scene_websites,
 }
 
+# Pictures shown small, inside a page: slug -> (scene, file, screen scale, width).
+# Printed on porcelain to sit in the light demo windows. The coarser screen
+# keeps the engraved lines as wide on the page as the heroes'.
+INSETS = {
+    "bakery": (scene_bakery, "assets/img/websites/bakery.jpg", 2.3, 1280),
+}
+
 
 # -------------------------------------------------------------- engraving ---
 
 
-def engrave(L, seed):
+def engrave_on_paper(L, seed, scale=1):
+    """The same line screen printed in cobalt on porcelain: unlit areas stay blank."""
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    t = np.clip((L - 0.13) / 0.62, 0, 1)
+    period = 3.2 * scale
+    d = np.abs(((yy + 0.35 * np.sin(xx / 97.0)) % period) / period - 0.5) * 2
+    ink = np.clip((t * 1.12 - d) * period / 1.3 + 0.5, 0, 1) * np.clip(t * 14, 0, 1)
+    ink *= 0.94 + rng.random((H, W), dtype=np.float32) * 0.06
+    paper = np.array([245, 245, 244], dtype=np.float32)
+    pale = np.array([150, 172, 236], dtype=np.float32)
+    cobalt = np.array([36, 84, 216], dtype=np.float32)
+    col = pale + (cobalt - pale) * np.clip(t * 1.3, 0, 1)[..., None]
+    rgb = paper + (col - paper) * ink[..., None]
+    return Image.fromarray(np.clip(rgb, 0, 255).astype("uint8"))
+
+
+def engrave(L, seed, scale=1):
     """Print a value study through a horizontal line screen in navy and cobalt."""
     rng = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -1213,11 +1299,11 @@ def engrave(L, seed):
     t = np.clip((L - 0.015) / 0.8, 0, 1)
     t = t * t * (3 - 2 * t)
     t = 0.07 + t * 0.93
-    period = 3.2
+    period = 3.2 * scale
     d = np.abs(((yy + 0.35 * np.sin(xx / 97.0)) % period) / period - 0.5) * 2
     lines = np.clip((t - d) * period / 1.3 + 0.5, 0, 1)
     # vertical hatching blooms in the brightest passages
-    period2 = 3.0
+    period2 = 3.0 * scale
     d2 = np.abs((xx % period2) / period2 - 0.5) * 2
     hatch = np.clip(((t - 0.62) / 0.38 - d2) * period2 / 1.3 + 0.5, 0, 1) * (t > 0.62)
     ink = np.maximum(lines, hatch * 0.85)
@@ -1233,8 +1319,18 @@ def engrave(L, seed):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    wanted = sys.argv[1:] or list(SCENES)
+    wanted = sys.argv[1:] or list(SCENES) + list(INSETS)
     for i, slug in enumerate(wanted):
+        if slug in INSETS:
+            scene, rel, scale, width = INSETS[slug]
+            s = Scene(2000)
+            scene(s)
+            img = engrave_on_paper(s.value(), 2000, scale).resize((width, width * H // W), Image.LANCZOS)
+            path = os.path.join(ROOT, rel)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            img.save(path, "JPEG", quality=82, optimize=True, progressive=True)
+            print("wrote", rel, f"{os.path.getsize(path) // 1024} KB")
+            continue
         s = Scene(1000 + i)
         SCENES[slug](s)
         img = engrave(s.value(), 1000 + i)
