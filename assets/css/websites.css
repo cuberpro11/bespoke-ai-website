@@ -2,6 +2,7 @@
    WEBSITES page
    .wv  one customer's visit: four steps beside a pinned window
    .wt  one checklist across the three tiers
+   .wx  what each part includes
    .wl  links into the solutions pages, .wd  demo cards
    No script here: motion hangs off [data-steps] .is-active and
    [data-reveal] .is-visible, both set in site.js.
@@ -307,6 +308,21 @@
   .wv-lead dl { grid-template-columns: 1fr 1fr; gap: 1.1em; }
   .wv .step-item { min-height: 17rem; }
 }
+
+/* --------------------------------------------------------------------------
+   What each part includes
+   -------------------------------------------------------------------------- */
+.wx-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: 1rem clamp(2.5rem, 6vw, 6rem);
+  padding: clamp(1.8rem, 3.2vw, 2.8rem) 0;
+  border-top: 1px solid var(--line-light-strong);
+}
+.wx-row h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.wx-tier { display: inline-block; margin-top: 0.7rem; font-size: 0.95rem; color: var(--cobalt); }
+.wx-row p { max-width: 62ch; color: var(--ink-600); }
+@media (max-width: 860px) { .wx-row { grid-template-columns: minmax(0, 1fr); } }
 
 /* --------------------------------------------------------------------------
    Links into the solutions pages

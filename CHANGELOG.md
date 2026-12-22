@@ -6,27 +6,31 @@
 - **New page:** `/custom-website-design` explains how a website helps a business, compares our three tiers, and links on to the solutions and demos pages.
 - **How it helps:** four steps beside a pinned browser window that follows one customer from a search to an inquiry in your inbox. The bakery in it is a made-up example, styled like our own demos: pale canvas, white cards, grey and cobalt chat bubbles, and an inquiry inbox like the dispatch console. The map follows the home page's New York map and the shopfront is engraved like the page heroes, on a light ground.
 - **Tiers:** one checklist. Prices are plain numbers, with no dollar signs or commas. Every box starts blank and ticks fill in from left to right as each row scrolls into view.
+- **SEO:** the title, description, headings and structured data now target "custom website design", the way the other service pages target theirs. No other page changed for this.
 - **Menu and footer:** "Websites" sits after Solutions in the main and mobile menus, and under Company in the footer, on every page.
 
 ### Copy
-- **H1:** Custom websites that bring customers in.
-- **Subheader:** Bespoke AI designs and builds websites that help people find you, show your business at its best, and answer customers when you can't. Based in New York City, built for businesses anywhere.
-- **What a good website does while you're busy.**
+- **Title:** Custom Website Design, SEO & AI Assistants
+- **Meta description:** Bespoke AI offers custom website design with SEO and AI assistants, so customers can find your business and get answers day or night. Compare three tiers.
+- **H1:** Custom website design that brings customers in.
+- **Subheader:** Bespoke AI designs and builds custom business websites that help people find you, show your business at its best, and answer customers when you can't. Based in New York City, built for businesses anywhere.
+- **What good website design does while you're busy.** A business website should do more than look right. Follow one customer from a search to your inbox.
   - They find you: Someone nearby searches for what you sell. A complete Google Maps listing puts you on the map, and ongoing search work helps Google and AI tools understand what you offer.
   - They like what they see: Your own photography, video and motion show the place as it really is, so a first-time visitor feels sure before they walk in.
   - They get an answer: "Are you open Sunday?" "Do you cater for fifty?" The assistant replies on the spot, before the customer looks elsewhere.
   - You get the lead: Names, numbers and requests are collected and passed to you, even at eleven at night.
-- **Three ways to build it.** (the tiers)
+- **Custom website design, three ways to build it.** (the tiers)
 - **Showcase Website:** 4900 one-time build, + about 150/mo for hosting, domain and basic maintenance. 4 of 9 included.
 - **Website + Search (recommended):** 11400, + 750/mo for 6 months, then standard hosting and upkeep only. 7 of 9 included.
 - **Website + Search + AI Assistant:** 15900, + 950/mo for 6 months, then 350/mo for AI and hosting. 9 of 9 included.
 - **Checklist, The website (all tiers):** Custom animated design; Photography and hero video; Google Maps upgrade; Hosting, domain and maintenance.
 - **Checklist, Getting found (second and third tiers):** Google search optimization; Visibility in AI answers; Six months of active optimization.
 - **Checklist, AI assistant (third tier):** Answers customer questions; Captures leads day and night.
-- **When the site needs to do more.** The same team builds custom software, so your website can connect to the systems behind it.
+- **Website design, SEO and AI, explained.** One paragraph each on design and development, SEO and AI visibility, and the AI assistant.
+- **When your website needs custom software behind it.** The same team builds both, so your site can connect to the systems that run your business.
   - Reply to every inquiry in your own voice (Automated email response); Answer questions from your own documents (Knowledge base software); Connect the site to the tools you already use (API integrations); plus links to all six solution hubs.
 - **Try the software behind the front door.** Links to the Roadside Assistance and Hotel Operations demos, and to all demos.
-- **Closing:** Tell us what your website should be doing. Send us your current site or just an idea, from New York City or anywhere else, and we'll recommend a tier.
+- **Closing:** Ready to build your custom website? Send us your current site or just an idea, from New York City or anywhere else, and we'll recommend a tier.
 
 ## Batch 8 (November 2026)
 

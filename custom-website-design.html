@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custom Website Design and Development</title>
-<meta name="description" content="Bespoke AI builds custom websites that help customers find your business, show it at its best, and answer questions day and night. Compare three tiers.">
+<title>Custom Website Design, SEO &amp; AI Assistants</title>
+<meta name="description" content="Bespoke AI offers custom website design with SEO and AI assistants, so customers can find your business and get answers day or night. Compare three tiers.">
 <link rel="canonical" href="https://getbespoke.ai/custom-website-design">
-<meta property="og:title" content="Custom Website Design and Development">
-<meta property="og:description" content="Bespoke AI builds custom websites that help customers find your business, show it at its best, and answer questions day and night. Compare three tiers.">
+<meta property="og:title" content="Custom Website Design, SEO &amp; AI Assistants">
+<meta property="og:description" content="Bespoke AI offers custom website design with SEO and AI assistants, so customers can find your business and get answers day or night. Compare three tiers.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getbespoke.ai/custom-website-design">
 <meta property="og:site_name" content="Bespoke AI">
@@ -42,16 +42,21 @@
     {
       "@type": "Service",
       "name": "Custom Website Design",
+      "serviceType": ["Website design", "Website development", "Search engine optimization", "AI website assistant"],
       "url": "https://getbespoke.ai/custom-website-design",
-      "description": "Bespoke AI builds custom websites that help customers find your business, show it at its best, and answer questions day and night. Compare three tiers.",
+      "description": "Bespoke AI offers custom website design with SEO and AI assistants, so customers can find your business and get answers day or night. Compare three tiers.",
       "provider": { "@id": "https://getbespoke.ai/#organization" },
+      "areaServed": [
+        { "@type": "City", "name": "New York City" },
+        { "@type": "Place", "name": "Worldwide" }
+      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Website tiers",
         "itemListElement": [
-          { "@type": "Offer", "name": "Showcase Website", "price": "4900", "priceCurrency": "USD", "description": "Custom animated website with hosting, domain and basic maintenance." },
-          { "@type": "Offer", "name": "Website + Search", "price": "11400", "priceCurrency": "USD", "description": "Showcase website plus six months of search and AI optimization." },
-          { "@type": "Offer", "name": "Website + Search + AI Assistant", "price": "15900", "priceCurrency": "USD", "description": "Website and search optimization plus an AI assistant that answers customers and captures leads." }
+          { "@type": "Offer", "name": "Showcase Website", "price": "4900", "priceCurrency": "USD", "url": "https://getbespoke.ai/custom-website-design#tiers", "description": "One-time build of a custom animated website. Hosting, domain and basic maintenance are billed monthly." },
+          { "@type": "Offer", "name": "Website + Search", "price": "11400", "priceCurrency": "USD", "url": "https://getbespoke.ai/custom-website-design#tiers", "description": "One-time build of the showcase website. Six months of SEO and AI optimization are billed monthly." },
+          { "@type": "Offer", "name": "Website + Search + AI Assistant", "price": "15900", "priceCurrency": "USD", "url": "https://getbespoke.ai/custom-website-design#tiers", "description": "One-time build of the website with an AI assistant that answers customers and captures leads. Optimization, AI and hosting are billed monthly." }
         ]
       }
     },
@@ -72,7 +77,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css?v=c0603559">
-<link rel="stylesheet" href="/assets/css/websites.css?v=99a48703">
+<link rel="stylesheet" href="/assets/css/websites.css?v=459afafc">
 <script>document.documentElement.classList.add("js");</script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -282,13 +287,13 @@
 
 <main id="main">
 
-<section class="hero hero--page" aria-label="Custom websites">
+<section class="hero hero--page" aria-label="Custom website design">
   <div class="hero__bg" aria-hidden="true"></div>
   <img class="halftone halftone--scene" src="/assets/img/hero/custom-website-design.jpg?v=1" alt="" aria-hidden="true" width="1536" height="1024">
   <div class="container--wide container hero__content">
     <p class="kicker">Websites</p>
-    <h1 class="display">Custom websites <em>that bring customers in.</em></h1>
-    <p class="lede">Bespoke AI designs and builds websites that help people find you, show your business at its best, and answer customers when you can&rsquo;t. Based in New York City, built for businesses anywhere.</p>
+    <h1 class="display">Custom website design <em>that brings customers in.</em></h1>
+    <p class="lede">Bespoke AI designs and builds custom business websites that help people find you, show your business at its best, and answer customers when you can&rsquo;t. Based in New York City, built for businesses anywhere.</p>
     <div class="hero__actions">
       <a class="btn btn--primary" href="#tiers">Compare the three tiers</a>
       <a class="btn btn--ghost" href="/demos/">See our demos <span class="arr" aria-hidden="true">&rarr;</span></a>
@@ -302,7 +307,8 @@
 <section class="section section--paper on-light" aria-label="How a website helps">
   <div class="container--wide container">
     <div class="section-head">
-      <h2 class="h2" data-reveal>What a good website does <em>while you&rsquo;re busy.</em></h2>
+      <h2 class="h2" data-reveal>What good website design does <em>while you&rsquo;re busy.</em></h2>
+      <p class="lede" data-reveal>A business website should do more than look right. Follow one customer from a search to your inbox.</p>
     </div>
     <div class="wv">
       <div class="wv-stage" aria-hidden="true">
@@ -403,7 +409,7 @@
 <section class="section section--white on-light wt-section" id="tiers" aria-label="Compare website tiers">
   <div class="container--wide container">
     <div class="section-head">
-      <h2 class="h2" data-reveal>Three ways <em>to build it.</em></h2>
+      <h2 class="h2" data-reveal>Custom website design, <em>three ways to build it.</em></h2>
     </div>
     <table class="wt" role="table" aria-label="What each website tier includes">
       <thead role="rowgroup">
@@ -507,12 +513,44 @@
   </div>
 </section>
 
+<!-- WHAT'S INCLUDED: explains the checklist rows in full sentences -->
+<section class="section section--paper on-light" aria-label="What each part includes">
+  <div class="container--wide container">
+    <div class="section-head">
+      <h2 class="h2" data-reveal>Website design, SEO and AI, <em>explained.</em></h2>
+    </div>
+    <div class="wx">
+      <article class="wx-row" data-reveal>
+        <div>
+          <h3>Custom website design and development</h3>
+          <span class="wx-tier">Every tier</span>
+        </div>
+        <p>Your site is designed around your business, not poured into a template. Motion, photography and a hero video show visitors what to expect before they arrive. We upgrade your Google Maps listing alongside it, and look after the hosting, domain and maintenance once the site is live.</p>
+      </article>
+      <article class="wx-row" data-reveal>
+        <div>
+          <h3>SEO and visibility in AI answers</h3>
+          <span class="wx-tier">From tier two</span>
+        </div>
+        <p>Search engine optimization (SEO) helps Google understand what you offer, where you are and which searches you belong in. AI visibility does the same for tools like ChatGPT and Gemini, which many people now ask for recommendations. Nobody can guarantee a ranking, and results build over time, so these tiers include six months of active optimization.</p>
+      </article>
+      <article class="wx-row" data-reveal>
+        <div>
+          <h3>An AI assistant for your website</h3>
+          <span class="wx-tier">AI Assistant tier</span>
+        </div>
+        <p>The assistant answers customer questions in plain language at any hour, from opening times to whether you can take on a large order. When someone wants a quote or a callback, it collects their name, number and request and passes them to you, so an after-hours visit can still become a customer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- BEYOND THE WEBSITE: into the solutions pages -->
 <section class="section section--navy dark" aria-label="Beyond the website">
   <div class="container--wide container">
     <div class="section-head">
-      <h2 class="h2" data-reveal>When the site needs <em>to do more.</em></h2>
-      <p class="lede" data-reveal>The same team builds custom software, so your website can connect to the systems behind it.</p>
+      <h2 class="h2" data-reveal>When your website needs <em>custom software behind it.</em></h2>
+      <p class="lede" data-reveal>The same team builds both, so your site can connect to the systems that run your business.</p>
     </div>
     <div class="sector-list" data-stagger>
       <a class="sector-row wl-row" href="/custom-general-service-software/automated-email-response" data-reveal>
@@ -585,7 +623,7 @@
 <!-- CTA -->
 <section class="section cta-band dark" aria-label="Get started">
   <div class="container">
-    <h2 class="h1" data-reveal>Tell us what your website <em>should be doing.</em></h2>
+    <h2 class="h1" data-reveal>Ready to build <em class="accent-ai">your custom website?</em></h2>
     <p class="lede" data-reveal>Send us your current site or just an idea, from New York City or anywhere else, and we&rsquo;ll recommend a tier.</p>
     <div class="hero__actions" data-reveal>
       <a class="btn btn--white" href="/contact">Contact</a>
